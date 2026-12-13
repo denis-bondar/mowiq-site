@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10170f">
+  <title>Mowiq — Visual navigation for robotic mowers</title>
+  <meta name="description" content="Independent research into robotic mowing with a single camera. Explore Mowiq’s field mapping experiments, wheel tests and plans for low-angle localization.">
+  <meta property="og:title" content="Mowiq — A mower that learns your yard">
+  <meta property="og:description" content="Can a mower recognize a changing yard from a phone walk? Explore the experiments behind Mowiq.">
+  <meta property="og:image" content="https://denis-bondar.github.io/mowiq-site/assets/mower.webp">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<a class="skip" href="#approach">Skip to project</a>
+<main>
+<section class="hero" id="top" aria-label="Mowiq concept gallery" aria-roledescription="carousel">
+  <div class="photos">
+    <img class="current" src="assets/mower.webp" alt="Concept rendering of a compact, camera-equipped mower under olive trees" fetchpriority="high">
+    <img src="assets/walk.webp" alt="Illustration of the proposed phone walkthrough" aria-hidden="true" fetchpriority="low">
+    <img src="assets/grove.webp" alt="Illustration of an olive grove from grass level" aria-hidden="true" fetchpriority="low">
+  </div>
+  <header class="wrap">
+    <a class="brand" href="#top" aria-label="Mowiq home"><img src="assets/mark.svg" alt="">Mowiq</a>
+    <nav id="nav" aria-label="Primary">
+      <a href="#approach">Approach</a><a href="#research">Research</a><a href="#prototype">Prototype</a>
+    </nav>
+    <a class="contact-link" href="#contact">Get in touch <svg><use href="#out"/></svg></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </header>
+  <div class="wrap lead">
+    <div class="eyebrow"><i></i>Independent robotics research</div>
+    <h1>A mower that<br>learns your yard<span>.</span></h1>
+    <p>Mowiq explores how a robotic mower could navigate with one camera, without boundary wires or RTK GPS.</p>
+    <a class="button" href="#research">Explore the research <svg class="down"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="wrap rail">
+    <div class="caption" aria-live="polite" aria-atomic="true">
+      <span id="number">01</span><span class="meter"><b></b></span><span class="total">03</span>
+      <span id="caption">Mower concept</span>
+    </div>
+    <div class="controls">
+      <button aria-label="Previous concept"><svg class="left"><use href="#arrow"/></svg></button>
+      <button aria-label="Next concept"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="approach">
+  <div class="eyebrow">01 &nbsp; / &nbsp; Approach</div>
+  <div class="split">
+    <div>
+      <h2>One yard.<br>Two perspectives.</h2>
+      <p class="intro">You walk the garden with a phone. Months later, can a mower recognize the same place from just 30 cm above the grass?</p>
+      <div class="steps">
+        <details open><summary>Map the walk</summary><p>A phone video provides overlapping views of the yard. Our software reconstructs camera positions and links landmarks like gates and trees to a 3D map.</p></details>
+        <details><summary>Find the mower</summary><p>The plan is to match a low camera view to the map. If two trees look alike, a panoramic scan could reveal which one stands beside the gate.</p></details>
+        <details><summary>Revisit and refine</summary><p>A new fence might block a familiar route. The design keeps old views for comparison and asks the owner to confirm changes to boundaries.</p></details>
+      </div>
+    </div>
+    <figure class="model">
+      <canvas id="yard" width="1000" height="920" role="img" aria-label="Illustrative yard map with trees, a fence and a camera path"></canvas>
+      <figcaption><span>Concept diagram</span><span id="layer">Phone path</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section id="research" class="dark">
+  <div class="section wrap">
+    <div class="eyebrow">02 &nbsp; / &nbsp; Research</div>
+    <h2>The same yard,<br>19 months apart.</h2>
+    <div class="split study">
+      <div>
+        <p class="intro">We built a map from a September 2024 walkthrough and tested it against 90 frames from May 2026. Could more reference views help the system recover the camera’s position?</p>
+        <p>Expanding the search from 666 to 771 views helped seven more frames pass the geometric checks. The gains were concentrated near familiar landmarks. Ten of the fifteen video segments still had no accepted position.</p>
+        <details class="method"><summary>How the test worked</summary>
+          <p>Both runs used the same COLMAP reconstruction. SALAD selected one reference image per query. SuperPoint and LightGlue matched features, then a pose solver checked the geometry. Only the pool of searchable references changed.</p>
+          <p>Each segment contains six consecutive frames. A segment counts if at least one frame passed. Both videos were handheld. We have no surveyed reference positions for this test, so the counts cannot establish accuracy in meters.</p>
+        </details>
+      </div>
+      <figure class="plot">
+        <div class="switch" aria-label="Count by" role="group"><button aria-pressed="true">Frames</button><button aria-pressed="false">Segments</button></div>
+        <figcaption id="metric">Frames passing geometry checks</figcaption>
+        <div class="bar"><span>666 reference views</span><strong>12 / 90</strong><div><b></b></div></div>
+        <div class="bar"><span>771 reference views</span><strong>19 / 90</strong><div><b></b></div></div>
+        <p id="result" aria-live="polite">7 more frames passed. Coverage stayed at 5 of 15 segments.</p>
+      </figure>
+    </div>
+  </div>
+</section>
+<section id="prototype" class="section wrap">
+  <div class="eyebrow">03 &nbsp; / &nbsp; Prototype</div>
+  <h2>From the bench<br>to the grass.</h2>
+  <p class="intro">The vision software and wheel drives are being tested separately. Autonomous mowing remains a research goal.</p>
+  <div class="milestones">
+    <article><span>Indoor test</span><h3>Phone capture</h3><p>An Android recorder synchronized video with ARCore camera poses across three indoor recordings. Outdoor tracking is the next check.</p></article>
+    <article><span>Bench test</span><h3>Wheel control</h3><p>Two hub motors ran separately at a target of 10 rpm. The controller reported 9.91 and 9.98 rpm. Both wheels still showed slight jerks.</p></article>
+    <article><span>Planned field test</span><h3>At mower height</h3><p>Record a full turn at 30 cm above the ground. Compare the estimated position and heading with independent measurements at each stop.</p></article>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap section">
+    <div class="eyebrow"><i></i>Get in touch</div>
+    <h2>How would your model<br>see this yard?</h2>
+    <p class="intro">I’m Denis, the developer behind Mowiq. I’d like to hear from teams working on visual localization or outdoor robotics. Let’s design a small test around the views your model finds hardest.</p>
+    <a class="button" id="reach" href="mailto:denis@mowiq.si">denis@mowiq.si <svg><use href="#out"/></svg></a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="">Mowiq</a><p>Independent R&amp;D · December 2026<br>All product and landscape images are AI concept renders.</p><a class="back" href="#top">Back to top <svg><use href="#arrow"/></svg></a></div></footer>
+</body>
+</html>
