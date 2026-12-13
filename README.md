@@ -1,6 +1,6 @@
 # Mowiq
 
-[View the research site](https://denis-bondar.github.io/mowiq-site/)
+[View the research site](https://mowiq.si/)
 
 Mowiq is an independent robotics project exploring camera-based navigation for lawn mowers. This site documents an offline localization experiment, prototype progress and a proposed field test. It includes a synthetic yard illustration and AI-generated concept renders. The mower shown is a design study.
 
